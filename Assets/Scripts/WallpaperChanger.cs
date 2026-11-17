@@ -19,14 +19,27 @@ public class WallpaperChanger : MonoBehaviour
     private const uint SPIF_UPDATEINIFILE = 0x01;
     private const uint SPIF_SENDWININICHANGE = 0x02;
 
+    [Header("Wallpaper Settings")]
+    [SerializeField] private bool changeOnAwake = true;
+
+    private void Awake()
+    {
+        if (changeOnAwake)
+        {
+            SetWallpaper();
+        }
+    }
+
     public void SetWallpaper()
     {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
 
         string imagePath = Path.Combine(
             Application.streamingAssetsPath,
-            "imgg.png"
+            "logo.jpeg"
         );
+
+        Debug.Log("Wallpaper path: " + imagePath);
 
         if (!File.Exists(imagePath))
         {
@@ -43,7 +56,7 @@ public class WallpaperChanger : MonoBehaviour
 
         if (success)
         {
-            Debug.Log("Wallpaper changed successfully.");
+            Debug.Log("Wallpaper changed successfully!");
         }
         else
         {
@@ -55,7 +68,7 @@ public class WallpaperChanger : MonoBehaviour
 
 #else
         Debug.LogWarning(
-            "Wallpaper changing is supported only in a Windows build."
+            "Wallpaper changing is supported only in a Windows standalone build."
         );
 #endif
     }

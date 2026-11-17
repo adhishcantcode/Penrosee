@@ -168,17 +168,7 @@ QualitySettings:
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
     Android: 0
-    Nintendo 3DS: 2
-    Nintendo Switch: 2
     Nintendo Switch 2: 2
-    PS4: 2
-    PSM: 2
-    PSP2: 1
     Standalone: 0
-    Tizen: 1
     WebGL: 0
-    WiiU: 2
     Windows Store Apps: 0
-    XboxOne: 2
-    iPhone: 1
-    tvOS: 1
