@@ -1,109 +1,64 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using UnityStandardAssets.Characters.FirstPerson;
 
+/// <summary>
+/// Touch joystick. Attach this component to an ACTIVE touch-zone object,
+/// not to the joystick background that gets hidden on release.
+/// </summary>
 public class MobileJoystick : MonoBehaviour,
-    IPointerDownHandler,
-    IPointerUpHandler,
-    IDragHandler
+    IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
     [Header("References")]
-    public RectTransform joystickBackground;
-    public RectTransform joystickHandle;
-
-    public UnityStandardAssets.Characters.FirstPerson.FirstPersonController player;
+    [SerializeField] private RectTransform joystickBackground;
+    [SerializeField] private RectTransform joystickHandle;
+    [SerializeField] private FirstPersonController player;
 
     [Header("Joystick Settings")]
-    public float handleRange = 60f;
+    [SerializeField, Min(1f)] private float handleRange = 60f;
+    [SerializeField, Range(0f, 1f)] private float sprintThreshold = 0.85f;
+    [SerializeField] private bool hideJoystickWhenReleased = true;
 
-    [Range(0f, 1f)]
-    public float sprintThreshold = 0.85f;
-
-    private RectTransform canvasRect;
     private Canvas canvas;
     private Camera uiCamera;
-
     private bool isDragging;
-    private int activeFingerId = -1;
+    private int activeFingerId = int.MinValue;
 
     private void Awake()
     {
         canvas = GetComponentInParent<Canvas>();
 
-        if (canvas != null)
-        {
-            canvasRect = canvas.transform as RectTransform;
+        if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            uiCamera = canvas.worldCamera;
 
-            if (canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-                uiCamera = canvas.worldCamera;
-        }
+        //if (player != null)
+        //player.SetMobileControls(true);
 
-        if (joystickBackground != null)
-            joystickBackground.gameObject.SetActive(false);
+        ResetJoystickVisuals();
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
         if (isDragging || joystickBackground == null ||
-            joystickHandle == null || player == null ||
-            canvasRect == null)
+            joystickHandle == null || player == null || canvas == null)
             return;
 
         isDragging = true;
         activeFingerId = eventData.pointerId;
+        //player.SetMobileControls(true);
 
-        // Convert touch position into Canvas-local coordinates.
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                canvasRect,
-                eventData.position,
-                uiCamera,
-                out Vector2 localPoint))
+        // Place the floating joystick base under the finger.
+        RectTransform parentRect = joystickBackground.parent as RectTransform;
+        if (parentRect != null &&
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                parentRect, eventData.position, uiCamera, out Vector2 parentLocal))
         {
-            isDragging = false;
-            activeFingerId = -1;
-            return;
-        }
-
-        // Clamp the joystick base so its entire circle stays on screen.
-        Rect screenRect = canvasRect.rect;
-
-        float halfWidth = joystickBackground.rect.width * 0.5f;
-        float halfHeight = joystickBackground.rect.height * 0.5f;
-
-        localPoint.x = Mathf.Clamp(
-            localPoint.x,
-            screenRect.xMin + halfWidth,
-            screenRect.xMax - halfWidth
-        );
-
-        localPoint.y = Mathf.Clamp(
-            localPoint.y,
-            screenRect.yMin + halfHeight,
-            screenRect.yMax - halfHeight
-        );
-
-        // Convert Canvas-local coordinates into the background's parent space.
-        RectTransform backgroundParent =
-            joystickBackground.parent as RectTransform;
-
-        if (backgroundParent != null)
-        {
-            Vector3 worldPosition = canvasRect.TransformPoint(localPoint);
-
-            Vector3 parentLocalPosition =
-                backgroundParent.InverseTransformPoint(worldPosition);
-
-            joystickBackground.anchoredPosition =
-                new Vector2(parentLocalPosition.x, parentLocalPosition.y);
-        }
-        else
-        {
-            joystickBackground.anchoredPosition = localPoint;
+            joystickBackground.anchoredPosition = parentLocal;
         }
 
         joystickBackground.gameObject.SetActive(true);
         joystickHandle.anchoredPosition = Vector2.zero;
-
         UpdateJoystick(eventData);
     }
 
@@ -120,66 +75,42 @@ public class MobileJoystick : MonoBehaviour,
         if (!isDragging || eventData.pointerId != activeFingerId)
             return;
 
-        isDragging = false;
-        activeFingerId = -1;
-
-        if (joystickHandle != null)
-            joystickHandle.anchoredPosition = Vector2.zero;
-
-        if (joystickBackground != null)
-            joystickBackground.gameObject.SetActive(false);
-
-        if (player != null)
-        {
-            player.SetMobileMoveInput(Vector2.zero);
-            player.SetMobileSprintAmount(0f, false);
-        }
+        ReleaseJoystick();
     }
 
     private void UpdateJoystick(PointerEventData eventData)
     {
-        if (joystickBackground == null ||
-            joystickHandle == null ||
-            player == null)
-            return;
-
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                joystickBackground,
-                eventData.position,
-                uiCamera,
-                out Vector2 localPoint))
+            joystickBackground, eventData.position, uiCamera, out Vector2 localPoint))
             return;
 
-        Rect joystickRect = joystickBackground.rect;
+        Rect rect = joystickBackground.rect;
+        float radiusX = Mathf.Max(1f, rect.width * 0.5f);
+        float radiusY = Mathf.Max(1f, rect.height * 0.5f);
 
-        float radiusX = joystickRect.width * 0.5f;
-        float radiusY = joystickRect.height * 0.5f;
+        Vector2 normalized = new Vector2(localPoint.x / radiusX, localPoint.y / radiusY);
+        normalized = Vector2.ClampMagnitude(normalized, 1f);
 
-        Vector2 input = new Vector2(
-            radiusX > 0f ? localPoint.x / radiusX : 0f,
-            radiusY > 0f ? localPoint.y / radiusY : 0f
+        joystickHandle.anchoredPosition = new Vector2(
+            normalized.x * handleRange,
+            normalized.y * handleRange
         );
 
-        input = Vector2.ClampMagnitude(input, 1f);
+        player.SetMobileMoveInput(normalized);
 
-        joystickHandle.anchoredPosition = input * handleRange;
-
-        // Preserve existing movement and progressive sprint behavior.
-        player.SetMobileMoveInput(input);
-
-        bool sprinting = input.y >= sprintThreshold;
-        player.SetMobileSprintAmount(input.y, sprinting);
+        bool sprinting = normalized.y >= sprintThreshold;
+        player.SetMobileSprintAmount(normalized.y, sprinting);
     }
 
-    private void OnDisable()
+    private void ReleaseJoystick()
     {
         isDragging = false;
-        activeFingerId = -1;
+        activeFingerId = int.MinValue;
 
         if (joystickHandle != null)
             joystickHandle.anchoredPosition = Vector2.zero;
 
-        if (joystickBackground != null)
+        if (hideJoystickWhenReleased && joystickBackground != null)
             joystickBackground.gameObject.SetActive(false);
 
         if (player != null)
@@ -187,5 +118,20 @@ public class MobileJoystick : MonoBehaviour,
             player.SetMobileMoveInput(Vector2.zero);
             player.SetMobileSprintAmount(0f, false);
         }
+    }
+
+    private void ResetJoystickVisuals()
+    {
+        if (joystickHandle != null)
+            joystickHandle.anchoredPosition = Vector2.zero;
+
+        if (joystickBackground != null && hideJoystickWhenReleased)
+            joystickBackground.gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        ReleaseJoystick();
+        ResetJoystickVisuals();
     }
 }

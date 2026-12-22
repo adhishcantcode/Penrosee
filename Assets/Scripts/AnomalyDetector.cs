@@ -12,6 +12,7 @@ public class AnomalyDetector : MonoBehaviour
     [Header("Detection Settings")]
     public KeyCode interactKey = KeyCode.E;
     public float detectionTime = 1.5f;
+    
     public float detectionDistance = 50f;
 
     [Header("Absorption Progress Bar")]

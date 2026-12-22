@@ -57,7 +57,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
         [SerializeField, Range(0f, 1f)] private float m_FootstepVolume = 0.8f;
 
         [Header("Mobile Controls")]
-        [SerializeField] private bool m_UseMobileControls;
+        [SerializeField] private bool m_UseMobileControls = false;
         [SerializeField] private float m_MobileLookSensitivity = 0.12f;
         [SerializeField, Range(0f, 1f)] private float m_MobileSprintThreshold = 0.85f;
 
@@ -92,6 +92,10 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         private void Start()
         {
+            // Automatically use touch controls on Android/iOS.
+            // The Inspector toggle can also enable mobile controls for Editor testing.
+            //m_UseMobileControls = Application.isMobilePlatform || m_UseMobileControls;
+
             m_Controller = GetComponent<CharacterController>();
             m_AudioSource = GetComponent<AudioSource>();
             m_Camera = GetComponentInChildren<Camera>();
@@ -404,6 +408,11 @@ namespace UnityStandardAssets.Characters.FirstPerson
         public void SetMobileSprintAmount(float amount, bool sprinting)
         {
             m_IsSprinting = sprinting;
+        }
+
+        public bool IsUsingMobileControls()
+        {
+            return m_UseMobileControls;
         }
 
         public void SetMobileControls(bool enabled)

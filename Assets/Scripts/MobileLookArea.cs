@@ -1,18 +1,23 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityStandardAssets.Characters.FirstPerson;
 
+/// <summary>
+/// Attach to a transparent UI Image covering the right side of the screen.
+/// The Image must have Raycast Target enabled.
+/// </summary>
 public class MobileLookArea : MonoBehaviour,
-    IDragHandler,
-    IPointerDownHandler,
-    IPointerUpHandler
+    IDragHandler, IPointerDownHandler, IPointerUpHandler
 {
     [Header("References")]
     [SerializeField] private FirstPersonController player;
     [SerializeField] private PlayerBehaviour playerBehaviour;
     [SerializeField] private AnomalyDetector anomalyDetector;
     [SerializeField] private WeaponMotion weaponMotion;
+
+    [Header("Look Settings")]
+    [Tooltip("Optional multiplier applied to touch delta before it reaches the controller.")]
+    [SerializeField, Min(0.01f)] private float lookInputMultiplier = 1f;
 
     [Header("Double Tap Settings")]
     [SerializeField] private float doubleTapTime = 0.3f;
@@ -23,6 +28,12 @@ public class MobileLookArea : MonoBehaviour,
     private bool movedFinger;
     private int activePointerId = int.MinValue;
 
+    private void Awake()
+    {
+        // if (player != null)
+        //player.SetMobileControls(true);
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
         if (activePointerId != int.MinValue)
@@ -31,6 +42,9 @@ public class MobileLookArea : MonoBehaviour,
         activePointerId = eventData.pointerId;
         pointerDownPosition = eventData.position;
         movedFinger = false;
+
+        if (player != null)
+            player.SetMobileControls(true);
 
         if (anomalyDetector != null)
             anomalyDetector.StartMobileAbsorption();
@@ -41,18 +55,16 @@ public class MobileLookArea : MonoBehaviour,
         if (eventData.pointerId != activePointerId)
             return;
 
-        if (Vector2.Distance(
-                pointerDownPosition,
-                eventData.position) > tapMovementThreshold)
-        {
+        if (Vector2.Distance(pointerDownPosition, eventData.position) > tapMovementThreshold)
             movedFinger = true;
-        }
+
+        Vector2 delta = eventData.delta * lookInputMultiplier;
 
         if (player != null)
-            player.AddMobileLookInput(eventData.delta);
+            player.AddMobileLookInput(delta);
 
         if (weaponMotion != null)
-            weaponMotion.AddMobileLookInput(eventData.delta);
+            weaponMotion.AddMobileLookInput(delta);
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -60,20 +72,16 @@ public class MobileLookArea : MonoBehaviour,
         if (eventData.pointerId != activePointerId)
             return;
 
-        float movement = Vector2.Distance(
-            pointerDownPosition,
-            eventData.position
-        );
+        float movement = Vector2.Distance(pointerDownPosition, eventData.position);
 
         if (anomalyDetector != null)
             anomalyDetector.StopMobileAbsorption();
 
         if (!movedFinger && movement <= tapMovementThreshold)
         {
-            float currentTime = Time.unscaledTime;
+            float now = Time.unscaledTime;
 
-            if (lastTapTime >= 0f &&
-                currentTime - lastTapTime <= doubleTapTime)
+            if (lastTapTime >= 0f && now - lastTapTime <= doubleTapTime)
             {
                 if (playerBehaviour != null)
                     playerBehaviour.ToggleFlashlightMobile();
@@ -82,7 +90,7 @@ public class MobileLookArea : MonoBehaviour,
             }
             else
             {
-                lastTapTime = currentTime;
+                lastTapTime = now;
             }
         }
         else
