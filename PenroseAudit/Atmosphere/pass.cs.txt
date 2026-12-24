@@ -1,0 +1,142 @@
+using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
+
+// Only drives practical lamps and room tone. No gameplay random numbers or trigger events.
+[DisallowMultipleComponent]
+public sealed class StairwellAtmosphere : MonoBehaviour
+{
+    public enum Preset { Automatic, Desktop, Mobile }
+    public Preset quality;
+    public Camera view;
+    public PostProcessVolume volume;
+    public PostProcessProfile mobileProfile;
+    public Light flashlight;
+    public Light[] roomLights;
+    public Light[] lamps;
+    public AnomalyManager progression;
+
+    [Header("Electrical instability")]
+    [Range(0, .08f)] public float drift = .026f;
+    [Range(0, .65f)] public float dip = .38f;
+    public Vector2 faultInterval = new Vector2(27, 67);
+    [Header("Dust and room tone")]
+    public ParticleSystem dust;
+    public AudioSource ballast;
+    public AudioSource timber;
+    [Range(0, .3f)] public float humVolume = .084f;
+    [Range(0, .5f)] public float creakVolume = .14f;
+    public Vector2 creakInterval = new Vector2(21, 54);
+
+    readonly System.Random random = new System.Random();
+    float[] levels;
+    float fault, creak, nextSample, circuit, silence;
+    Vector3 lastEye;
+    bool mobile;
+    Transform dustSpace;
+    float Range(float a, float b) => Mathf.Lerp(a, b, (float)random.NextDouble());
+    float Next(Vector2 interval) => Time.time + Mathf.Max(1f, Range(interval.x, interval.y));
+
+    void Awake()
+    {
+        mobile = quality == Preset.Mobile || (quality == Preset.Automatic &&
+            (Application.isMobilePlatform || QualitySettings.GetQualityLevel() <= 1));
+        if (mobile)
+        {
+            volume.sharedProfile = mobileProfile;
+            foreach (var light in roomLights) if (light) light.shadows = LightShadows.None;
+            flashlight.shadows = LightShadows.None;
+            var emission = dust.emission;
+            emission.rateOverTime = 6f;
+            var main = dust.main;
+            main.maxParticles = 64;
+        }
+        dustSpace = dust.main.customSimulationSpace;
+        levels = new float[lamps.Length];
+        for (int i = 0; i < lamps.Length; i++) levels[i] = lamps[i].intensity;
+    }
+
+    void OnEnable()
+    {
+        lastEye = dust.transform.position = view.transform.position;
+        dust.Play();
+        fault = Next(faultInterval);
+        creak = Next(creakInterval);
+        ballast.volume = 0;
+        ballast.Play();
+    }
+
+    void OnDisable()
+    {
+        if (levels != null)
+            for (int i = 0; i < lamps.Length; i++)
+                if (lamps[i]) lamps[i].intensity = levels[i];
+        if (dust) dust.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (ballast) ballast.Stop();
+        if (timber) timber.Stop();
+    }
+
+    void LateUpdate()
+    {
+        Vector3 eye = view.transform.position;
+        Vector3 travel = eye - lastEye;
+        lastEye = eye;
+        // Carry the local particle volume over the staircase seam, but walk through it normally.
+        if (travel.sqrMagnitude > 144f) dustSpace.position += travel;
+        dust.transform.position = eye;
+        if (Time.timeScale == 0 || (progression && (progression.GameOver || progression.HasWon)))
+        {
+            ballast.volume = 0;
+            if (timber.isPlaying) timber.Stop();
+            return;
+        }
+
+        float t = Time.time;
+        if (t < nextSample) return;
+        nextSample = t + (mobile ? .066f : .04f);
+        float age = t - fault;
+        if (age >= 0 && age < .4f && circuit == 0)
+        {
+            float best = float.MaxValue;
+            foreach (var lamp in lamps)
+            {
+                if (!lamp || !lamp.isActiveAndEnabled) continue;
+                float distance = (lamp.transform.position - eye).sqrMagnitude;
+                if (distance < best) { best = distance; circuit = lamp.transform.position.x; }
+            }
+        }
+        if (age >= .4f)
+        {
+            fault = Next(faultInterval);
+            circuit = 0;
+            silence = t + Range(2f, 6f);
+        }
+        for (int i = 0; i < lamps.Length; i++)
+        {
+            Light lamp = lamps[i];
+            if (!lamp || !lamp.isActiveAndEnabled) continue;
+            // Repeated landings share an electrical phase independent of floor height.
+            Vector3 p = lamp.transform.position;
+            // Only nearby bulbs warrant a six-face shadow map.
+            if (!mobile)
+            {
+                float weight = 1f - Mathf.InverseLerp(11f, 17f, Vector3.Distance(eye, p));
+                var shadows = weight > 0 ? LightShadows.Hard : LightShadows.None;
+                if (lamp.shadows != shadows) lamp.shadows = shadows;
+                if (weight > 0) lamp.shadowStrength = .77f * weight;
+            }
+            float wave = Mathf.PerlinNoise(p.x + .2f * p.z, t * .74f) * 2 - 1;
+            float loss = Mathf.Abs(p.x - circuit) < .25f && age >= 0 && age < .4f
+                ? dip * (age < .11f ? 1 : age > .18f && age < .27f ? .45f : .08f) : 0;
+            lamp.intensity = levels[i] * (1 + drift * wave - loss);
+        }
+
+        float target = t < silence ? 0 : humVolume * (.6f + .4f * Mathf.PerlinNoise(7, t * .17f));
+        ballast.volume = Mathf.MoveTowards(ballast.volume, target, .003f);
+        if (t < creak || t < silence) return;
+        creak = Next(creakInterval);
+        timber.panStereo = Range(-.68f, .68f);
+        timber.pitch = Range(.42f, .66f);
+        timber.volume = creakVolume * Range(.55f, 1);
+        timber.Play();
+    }
+}

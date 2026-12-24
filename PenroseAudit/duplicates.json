@@ -1,0 +1,229 @@
+[
+  [
+    "Assets/Prefabs/RudraCloth 1.png",
+    "Assets/Prefabs/RudraCloth.png"
+  ],
+  [
+    "Assets/Prefabs/asset 1.png",
+    "Assets/Prefabs/asset.png",
+    "Assets/ThirdParty/Tensori/SkinlessZombie/Art/Textures/zombie pants low_zombie pants_Normal.png"
+  ],
+  [
+    "Assets/Prefabs/asset.001 1.png",
+    "Assets/Prefabs/asset.001.png",
+    "Assets/ThirdParty/Tensori/SkinlessZombie/Art/Textures/zombie low_zombie 2048x2048_Normal.png"
+  ],
+  [
+    "Assets/Prefabs/logo.jpeg",
+    "Assets/StreamingAssets/logo.jpeg"
+  ],
+  [
+    "Assets/Resources/Material/Materials/Plaster_Base.mat",
+    "Assets/Resources/Material/Plaster_Base.mat"
+  ],
+  [
+    "Assets/ThirdParty/Abandoned_Asylum/Textures/GR_Frame_MetallicSmoothness.png",
+    "Assets/ThirdParty/Abandoned_Asylum/Textures/GateHouse_GH_frame_MetallicSmoothness.png",
+    "Assets/ThirdParty/Abandoned_Asylum/Textures/MapFrame_MetallicSmoothness.png"
+  ],
+  [
+    "Assets/ThirdParty/DeadBody LITE/Meshes/Bdy.fbm/Deadbody_DBody_AlbedoTransparency.png",
+    "Assets/ThirdParty/DeadBody LITE/Textures/Body/S1/Deadbody_DBody_AlbedoTransparency.png"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/Eye_l.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/Eye_l.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/Eye_r.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/Eye_r.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/Face.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/Face.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/Jaw.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/Jaw.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/Lashes.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/Lashes.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/cloth_dress2.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/cloth_dress2.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/cloth_shoes3.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/cloth_shoes3.mat"
+  ],
+  [
+    "Assets/ThirdParty/DemonDoll/Mesh/Materials/hair3.mat",
+    "Assets/ThirdParty/DemonDoll/Mesh/Separated/Materials/hair3.mat"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/GridEmissive.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/GridEmissive.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchMauveAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchMauveAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchNavyAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchNavyAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchNavyDarkAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchNavyDarkAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchOrangeAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchOrangeAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchPinkAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchPinkDAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchTealAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchTealAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchTurquoiseAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchTurquoiseAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchWhiteAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchWhiteAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/SampleScenes/Textures/SwatchYellowAlbedo.png",
+    "Assets/ThirdParty/Standard Assets/Prototyping/Textures/SwatchYellowAlbedo.png"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Effects/ImageEffects/Textures/MotionBlurJitter.png",
+    "Assets/ThirdParty/Standard Assets/Effects/ImageEffects/Textures/Noise.png",
+    "Assets/ThirdParty/Standard Assets/Effects/ImageEffects/Textures/RandomVectors.png"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Effects/ImageEffects/Textures/color correction ramp.png",
+    "Assets/ThirdParty/Standard Assets/Effects/ImageEffects/Textures/grayscale ramp.png"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD0/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD1/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD2/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile Materials/LOD0/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile Materials/LOD1/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile Materials/LOD2/Branches_0.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD0/Branches_1.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD1/Branches_1.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD2/Branches_1.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD0/FacingLeaves_4.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD1/FacingLeaves_4.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD2/FacingLeaves_4.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD0/Fronds_2.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD1/Fronds_2.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD2/Fronds_2.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD0/Leaves_3.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD1/Leaves_3.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Desktop Materials/LOD2/Leaves_3.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile Materials/LOD0/Leaves_1.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile Materials/LOD1/Leaves_1.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile Materials/LOD2/Leaves_1.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile_Atlas.tga",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaves_Mobile.tga"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile_Atlas_Normal.tga",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaves_Mobile_Normal.tga"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaf_Mobile_Atlas_Specular.tga",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Broadleaf/Broadleaves_Mobile_Spec.tga"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD0/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD1/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD2/Branches_0.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD0/Branches_1.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD1/Branches_1.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD2/Branches_1.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD0/Fronds_2.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD1/Fronds_2.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD0/Leaves_3.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD1/Leaves_3.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Conifer/Conifer_Desktop Materials/LOD2/Leaves_3.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD0/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD1/Branches_0.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD2/Branches_0.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD0/Fronds_2.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD1/Fronds_2.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD2/Fronds_2.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD0/Leaves_3.mat",
+    "Assets/ThirdParty/Standard Assets/Environment/SpeedTree/Palm/Palm_Desktop Materials/LOD1/Leaves_3.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/Water (Basic)/DO_NOT_WORK_IN_VR.txt",
+    "Assets/ThirdParty/Standard Assets/Environment/Water/DO_NOT_WORK_IN_VR.txt"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/Water (Basic)/Textures/WaterBasicDaytimeGradient.psd",
+    "Assets/ThirdParty/Standard Assets/Environment/Water/Water/Textures/WaterProDaytimeGradient.psd"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/Water (Basic)/Textures/WaterBasicNighttimeGradient.psd",
+    "Assets/ThirdParty/Standard Assets/Environment/Water/Water/Textures/WaterProNighttimeGradient.psd"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/Environment/Water (Basic)/Textures/WaterBasicNormals.jpg",
+    "Assets/ThirdParty/Standard Assets/Environment/Water/Water/Textures/WaterBump.jpg"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/ParticleSystems/Materials/ParticleAfterburner.mat",
+    "Assets/ThirdParty/Standard Assets/Vehicles/Aircraft/Materials/ParticleAfterburner.mat"
+  ],
+  [
+    "Assets/ThirdParty/Standard Assets/ParticleSystems/Textures/ParticleCloudWhite.png",
+    "Assets/ThirdParty/Standard Assets/Vehicles/Car/Textures/ParticleCloudWhite.png"
+  ],
+  [
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Antique_Light/antique_light_Mat_Height.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Ceiling/ceiling_Mat_ceiling_Height.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Decors_2/decors_2_Mat_Decors_2_Height.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Floors/floors_Mat_Floors_Height.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Walls/walls_Mat_Walls_Height.png"
+  ],
+  [
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Ceiling/ceiling_Mat_ceiling_Metallic.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Floors/floors_Mat_Floors_Metallic.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Furnitures_1/furnitures_1_Mat_Furnitures_1_Metallic.png",
+    "Assets/ThirdParty/ZNS3D/Vintage Living Room Game Pack/Textures/Walls/walls_Mat_Walls_Metallic.png"
+  ]
+]

@@ -1,5 +1,6 @@
 using UnityEngine;
-using UnityStandardAssets.Characters.FirstPerson;
+using UnityEngine.Serialization;
+using System.Collections.Generic;
 
 namespace UnityStandardAssets.Characters.FirstPerson
 {
@@ -8,10 +9,10 @@ namespace UnityStandardAssets.Characters.FirstPerson
     public class FirstPersonController : MonoBehaviour
     {
         [Header("Movement")]
-        [SerializeField] private float m_WalkSpeed = 3.8f;
+        [SerializeField] private float m_WalkSpeed = 3.2f;
         [SerializeField] private float m_RunSpeed = 6.2f;
-        [SerializeField] private float m_Acceleration = 12f;
-        [SerializeField] private float m_Deceleration = 16f;
+        [SerializeField] private float m_Acceleration = 16f;
+        [SerializeField] private float m_Deceleration = 32f;
         [SerializeField, Range(0f, 1f)] private float m_AirControl = 0.35f;
         [SerializeField] private float m_JumpSpeed = 5.5f;
         [SerializeField] private float m_Gravity = 20f;
@@ -25,17 +26,19 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         [Header("Camera - Head Bob")]
         [SerializeField] private bool m_EnableHeadBob = true;
-        [SerializeField] private float m_WalkBobFrequency = 1.65f;
-        [SerializeField] private float m_WalkBobAmount = 0.035f;
-        [SerializeField] private float m_RunBobFrequency = 2.25f;
-        [SerializeField] private float m_RunBobAmount = 0.065f;
-        [SerializeField] private float m_CameraSmoothTime = 0.08f;
+        [SerializeField, Min(0f)] private float m_BobStrength = 1f;
+        [SerializeField, Min(0f)] private float m_BobSideways = 0.04f;
+        [SerializeField, Min(0f)] private float m_BobVertical = 0.04f;
+        [Tooltip("Ground distance per footfall at full walking speed.")]
+        [SerializeField, Min(0.1f)] private float m_WalkStepInterval = 2.3f;
+        [SerializeField, Min(0.1f)] private float m_RunStepInterval = 2.3f;
+        [SerializeField, Min(0.01f)] private float m_CameraSmoothTime = 0.045f;
 
         [Header("Camera - Idle Breathing")]
         [SerializeField] private bool m_EnableIdleBreathing = true;
         [SerializeField] private float m_BreathingSpeed = 0.42f;
-        [SerializeField] private float m_BreathingAmount = 0.018f;
-        [SerializeField] private float m_BreathingForwardAmount = 0.006f;
+        [SerializeField] private float m_BreathingAmount = 0.002f;
+        [SerializeField] private float m_BreathingForwardAmount = 0.001f;
         [SerializeField] private float m_BreathingBlendSpeed = 2.5f;
 
         [Header("Camera - Landing")]
@@ -52,18 +55,26 @@ namespace UnityStandardAssets.Characters.FirstPerson
         [SerializeField] private AudioClip[] m_FootstepSounds;
         [SerializeField] private AudioClip m_JumpSound;
         [SerializeField] private AudioClip m_LandSound;
-        [SerializeField] private float m_WalkStepInterval = 2.1f;
-        [SerializeField] private float m_RunStepInterval = 1.45f;
         [SerializeField, Range(0f, 1f)] private float m_FootstepVolume = 0.8f;
 
+        [Header("Breathing audio")]
+        [Tooltip("Alternating inhale and exhale clips in playback order.")]
+        [SerializeField] private AudioClip[] m_BreathCycles = new AudioClip[2];
+        [Tooltip("Peak breathing volume. Resting gain is 25% of this.")]
+        [SerializeField, Range(0f, 1f)] private float m_BreathingVolume = 0.32f;
+
         [Header("Mobile Controls")]
-        [SerializeField] private bool m_UseMobileControls = false;
+        [FormerlySerializedAs("m_UseMobileControls")]
+        [SerializeField] private bool isMobile;
+        [SerializeField] private GameObject pauseMenu;
         [SerializeField] private float m_MobileLookSensitivity = 0.12f;
         [SerializeField, Range(0f, 1f)] private float m_MobileSprintThreshold = 0.85f;
 
         private CharacterController m_Controller;
         private AudioSource m_AudioSource;
         private Camera m_Camera;
+        private TurnBlur m_TurnBlur;
+        private Vector3 m_RestOffset;
 
         private Vector2 m_Input;
         private Vector2 m_MobileMoveInput;
@@ -73,11 +84,17 @@ namespace UnityStandardAssets.Characters.FirstPerson
         private Vector3 m_VerticalVelocity;
         private Vector3 m_CameraBasePosition;
         private Vector3 m_CameraPositionVelocity;
-        private Vector3 m_LastPosition;
+        private AudioSource m_BreathSource;
+        private float m_BreathPause;
+        private int m_NextBreath;
+        private float m_Exertion;
+        private bool m_AudioPaused;
+        private readonly System.Random m_BreathRandom = new System.Random();
 
         private float m_CameraPitch;
-        private float m_BobTimer;
-        private float m_StepDistance;
+        // One unit per footfall. Two units return to the same foot.
+        private float m_StepPhase;
+        private float m_BobBlend;
         private float m_BreathTime;
         private float m_BreathBlend;
         private float m_LandingOffset;
@@ -86,16 +103,27 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         private bool m_JumpRequested;
         private bool m_MobileJumpRequested;
-        private bool m_PreviouslyGrounded;
         private bool m_IsSprinting;
-        private bool m_CursorIsLocked = true;
+        private static bool? sessionMobile;
+        private readonly List<GameObject> mobileZones = new List<GameObject>();
+        private bool focused, suspended, paused, inputActive;
+        private float previousTimeScale;
+        public bool InputActive => isActiveAndEnabled && focused && !suspended && !paused && Time.timeScale > 0f;
+        public bool MobileInputActive => InputActive && isMobile;
+        public bool DesktopInputActive => InputActive && !isMobile;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSession() => sessionMobile = null;
+
+        private void Awake()
+        {
+            isMobile = sessionMobile ?? isMobile;
+            sessionMobile = isMobile;
+            if (pauseMenu != null) pauseMenu.SetActive(false);
+        }
 
         private void Start()
         {
-            // Automatically use touch controls on Android/iOS.
-            // The Inspector toggle can also enable mobile controls for Editor testing.
-            //m_UseMobileControls = Application.isMobilePlatform || m_UseMobileControls;
-
             m_Controller = GetComponent<CharacterController>();
             m_AudioSource = GetComponent<AudioSource>();
             m_Camera = GetComponentInChildren<Camera>();
@@ -110,6 +138,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
                 return;
             }
 
+            m_TurnBlur = m_Camera.GetComponent<TurnBlur>();
             m_CameraBasePosition = m_Camera.transform.localPosition;
             m_CameraPitch = m_Camera.transform.localEulerAngles.x;
             if (m_CameraPitch > 180f)
@@ -117,16 +146,35 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
             m_Camera.fieldOfView = m_NormalFOV;
             m_TargetFOV = m_NormalFOV;
-            m_LastPosition = transform.position;
-            m_PreviouslyGrounded = m_Controller.isGrounded;
 
             m_MouseLook.Init(transform, m_Camera.transform);
-            ApplyCursorState();
         }
 
         private void Update()
         {
-            if (m_UseMobileControls)
+            if (focused && !suspended && Input.GetKeyDown(KeyCode.Escape))
+            {
+                SetPaused(!paused);
+                return;
+            }
+
+            // Preserve click-to-resume when the scene has no dedicated pause panel.
+            if (paused && pauseMenu == null && focused && !suspended && !isMobile && Input.GetMouseButtonDown(0))
+            {
+                Resume();
+                return;
+            }
+
+            if (sessionMobile != isMobile || inputActive != InputActive)
+            {
+                sessionMobile = isMobile;
+                ApplyInputState();
+            }
+            if (!inputActive) return;
+            if (!isMobile && (Cursor.lockState != CursorLockMode.Locked || Cursor.visible))
+                ApplyCursorState();
+
+            if (isMobile)
             {
                 UpdateMobileLook();
                 m_Input = Vector2.ClampMagnitude(m_MobileMoveInput, 1f);
@@ -151,37 +199,23 @@ namespace UnityStandardAssets.Characters.FirstPerson
                 RotateView();
             }
 
-            m_IsSprinting = m_UseMobileControls
+            m_IsSprinting = isMobile
                 ? m_MobileMoveInput.y >= m_MobileSprintThreshold
                 : Input.GetKey(KeyCode.LeftShift) && m_Input.y > 0.1f;
 
-            HandleMovement();
-            HandleCamera();
+            float distance = HandleMovement();
+            float speed = distance / Mathf.Max(Time.deltaTime, 0.00001f);
+            HandleFootsteps(distance, speed);
+            HandleCamera(speed);
+            HandleBreathing(speed);
             HandleFOV();
-            HandleFootsteps();
-
-            if (Input.GetKeyDown(KeyCode.Escape) && !m_UseMobileControls)
-            {
-                m_CursorIsLocked = !m_CursorIsLocked;
-                ApplyCursorState();
-            }
         }
 
-        private void HandleMovement()
+        private float HandleMovement()
         {
             bool grounded = m_Controller.isGrounded;
-
-            if (grounded && !m_PreviouslyGrounded)
-            {
-                m_LandingOffset = -m_LandingCameraDip;
-                PlayLandingSound();
-            }
-
-            Vector3 desiredDirection =
-                transform.right * m_Input.x +
-                transform.forward * m_Input.y;
-
-            desiredDirection = Vector3.ClampMagnitude(desiredDirection, 1f);
+            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            Vector3 desiredDirection = Vector3.Cross(Vector3.up, forward) * m_Input.x + forward * m_Input.y;
 
             if (grounded)
             {
@@ -198,7 +232,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
                     QueryTriggerInteraction.Ignore))
                 {
                     if (Vector3.Angle(hit.normal, Vector3.up) <= m_SlopeLimit)
-                        desiredDirection = Vector3.ProjectOnPlane(desiredDirection, hit.normal).normalized;
+                        desiredDirection = Vector3.ProjectOnPlane(desiredDirection, hit.normal).normalized * m_Input.magnitude;
                 }
             }
 
@@ -206,18 +240,20 @@ namespace UnityStandardAssets.Characters.FirstPerson
             Vector3 targetVelocity = desiredDirection * targetSpeed;
 
             float control = grounded ? 1f : m_AirControl;
-            float rate = m_Input.sqrMagnitude > 0.001f ? m_Acceleration : m_Deceleration;
-            m_HorizontalVelocity = Vector3.MoveTowards(
-                m_HorizontalVelocity,
-                targetVelocity,
-                rate * control * Time.deltaTime
-            );
+            float rate = targetVelocity.sqrMagnitude < m_HorizontalVelocity.sqrMagnitude
+                ? m_Deceleration : m_Acceleration;
+            float dt = Time.deltaTime;
+            Vector3 previous = m_HorizontalVelocity;
+            float change = Mathf.Max(0.01f, rate) * control;
+            m_HorizontalVelocity = Vector3.MoveTowards(previous, targetVelocity, change * dt);
+
+            // Integrate the ramp, including frames that reach the target partway through.
+            float rampTime = change > 0f ? Mathf.Min(dt, (targetVelocity - previous).magnitude / change) : 0f;
+            Vector3 travel = m_HorizontalVelocity * dt + (previous - m_HorizontalVelocity) * (0.5f * rampTime);
 
             if (grounded)
             {
-                if (m_VerticalVelocity.y < 0f)
-                    m_VerticalVelocity.y = -m_GroundStickForce;
-
+                m_VerticalVelocity.y = -m_GroundStickForce;
                 if (m_JumpRequested)
                 {
                     m_VerticalVelocity.y = m_JumpSpeed;
@@ -231,40 +267,32 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
             m_JumpRequested = false;
 
-            Vector3 motion = m_HorizontalVelocity + m_VerticalVelocity;
-            m_Controller.Move(motion * Time.deltaTime);
+            // Only this Move contributes to gait. The loop shift happens later, in LateUpdate.
+            Vector3 start = transform.position;
+            m_Controller.Move(travel + m_VerticalVelocity * dt);
+            if (!m_Controller.isGrounded) return 0f;
+            if (!grounded && m_VerticalVelocity.y < -m_GroundStickForce - 2f)
+            {
+                m_LandingOffset = -m_LandingCameraDip;
+                PlayLandingSound();
+            }
 
-            m_PreviouslyGrounded = m_Controller.isGrounded;
+            Vector3 delta = transform.position - start;
+            delta.y = 0f;
+            return delta.magnitude;
         }
 
-        private void HandleCamera()
+        private void HandleCamera(float speed)
         {
-            float horizontalSpeed = new Vector3(
-                m_Controller.velocity.x, 0f, m_Controller.velocity.z
-            ).magnitude;
+            bool moving = speed > 0.04f;
+            float weight = m_EnableHeadBob && moving ? Mathf.Sqrt(Mathf.Clamp01(speed / m_WalkSpeed)) : 0f;
+            m_BobBlend = Mathf.MoveTowards(m_BobBlend, weight, Time.deltaTime * 8f);
 
-            bool moving = m_Controller.isGrounded && horizontalSpeed > 0.15f;
-            bool sprinting = moving && m_IsSprinting;
+            float phase = Mathf.PI * m_StepPhase;
+            Vector3 stride = new Vector3(m_BobSideways * Mathf.Cos(phase),
+                -m_BobVertical * Mathf.Cos(2f * phase), 0f) * (m_BobStrength * m_BobBlend);
 
-            Vector3 targetPosition = m_CameraBasePosition;
-
-            if (m_EnableHeadBob && moving)
-            {
-                float frequency = sprinting ? m_RunBobFrequency : m_WalkBobFrequency;
-                float amount = sprinting ? m_RunBobAmount : m_WalkBobAmount;
-
-                m_BobTimer += Time.deltaTime * frequency * Mathf.Clamp(horizontalSpeed / m_WalkSpeed, 0.5f, 1.8f);
-
-                float verticalBob = Mathf.Abs(Mathf.Sin(m_BobTimer * Mathf.PI * 2f)) * amount;
-                float horizontalBob = Mathf.Cos(m_BobTimer * Mathf.PI) * amount * 0.45f;
-
-                targetPosition += new Vector3(horizontalBob, verticalBob, 0f);
-            }
-            else
-            {
-                m_BobTimer = 0f;
-            }
-
+            Vector3 offset = Vector3.zero;
             float breathTarget = m_EnableIdleBreathing && !moving && m_Controller.isGrounded ? 1f : 0f;
             m_BreathBlend = Mathf.MoveTowards(
                 m_BreathBlend,
@@ -279,21 +307,19 @@ namespace UnityStandardAssets.Characters.FirstPerson
                 float breath = Mathf.Sin(m_BreathTime);
                 float gentleSway = Mathf.Sin(m_BreathTime * 0.5f);
 
-                targetPosition.y += breath * m_BreathingAmount * m_BreathBlend;
-                targetPosition.z += gentleSway * m_BreathingForwardAmount * m_BreathBlend;
+                offset.y += breath * m_BreathingAmount * m_BreathBlend;
+                offset.z += gentleSway * m_BreathingForwardAmount * m_BreathBlend;
             }
 
             m_LandingOffset = Mathf.Lerp(
                 m_LandingOffset, 0f, m_LandingRecoverySpeed * Time.deltaTime
             );
-            targetPosition.y += m_LandingOffset;
+            offset.y += m_LandingOffset;
 
-            m_Camera.transform.localPosition = Vector3.SmoothDamp(
-                m_Camera.transform.localPosition,
-                targetPosition,
-                ref m_CameraPositionVelocity,
-                m_CameraSmoothTime
-            );
+            // Only smooth breathing and landing recovery. Integer stride phases are foot strikes.
+            m_RestOffset = Vector3.SmoothDamp(m_RestOffset, offset,
+                ref m_CameraPositionVelocity, m_CameraSmoothTime);
+            m_Camera.transform.localPosition = m_CameraBasePosition + m_RestOffset + stride;
         }
 
         private void HandleFOV()
@@ -313,34 +339,85 @@ namespace UnityStandardAssets.Characters.FirstPerson
             );
         }
 
-        private void HandleFootsteps()
+        private void HandleFootsteps(float distance, float speed)
         {
-            if (!m_Controller.isGrounded)
+            if (speed <= 0.04f) return;
+
+            float strength = Mathf.Clamp01(speed / m_WalkSpeed);
+            float length = Mathf.Lerp(0.48f * m_WalkStepInterval, m_WalkStepInterval, strength);
+            if (speed > m_WalkSpeed)
+                length = Mathf.Lerp(m_WalkStepInterval, m_RunStepInterval,
+                    Mathf.InverseLerp(m_WalkSpeed, m_RunSpeed, speed));
+
+            float next = m_StepPhase + distance / Mathf.Max(0.1f, length);
+            if (Mathf.FloorToInt(next) != Mathf.FloorToInt(m_StepPhase))
+                PlayFootstep(Mathf.Lerp(0.4f, 1f, strength));
+            m_StepPhase = Mathf.Repeat(next, 2f);
+        }
+
+        private void HandleBreathing(float speed)
+        {
+            float effort = speed <= 0.04f ? 0f : speed <= m_WalkSpeed
+                ? 0.4f * speed / m_WalkSpeed
+                : Mathf.Lerp(0.4f, 1f, Mathf.InverseLerp(m_WalkSpeed, m_RunSpeed, speed));
+            float seconds = effort > m_Exertion ? 8f : 7f;
+            m_Exertion = Mathf.MoveTowards(m_Exertion, effort, Time.deltaTime / seconds);
+
+            float volume = m_BreathingVolume * Mathf.SmoothStep(0.25f, 1f, m_Exertion);
+            if (m_BreathSource)
             {
-                m_LastPosition = transform.position;
-                return;
+                m_BreathSource.volume = volume;
+                if (m_BreathSource.isPlaying) return;
             }
 
-            float distance = Vector3.Distance(transform.position, m_LastPosition);
-            m_LastPosition = transform.position;
-
-            if (m_Input.sqrMagnitude < 0.01f || m_HorizontalVelocity.magnitude < 0.2f)
-                return;
-
-            m_StepDistance += distance;
-
-            float interval = m_IsSprinting ? m_RunStepInterval : m_WalkStepInterval;
-
-            if (m_StepDistance >= interval)
+            m_BreathPause -= Time.deltaTime;
+            if (m_BreathPause > 0f || m_BreathCycles == null || m_BreathCycles.Length == 0) return;
+            int clipIndex = -1;
+            for (int i = 0; i < m_BreathCycles.Length; i++)
             {
-                m_StepDistance = 0f;
-                PlayFootstep();
+                int index = (m_NextBreath + i) % m_BreathCycles.Length;
+                if (!m_BreathCycles[index]) continue;
+                clipIndex = index;
+                if (!m_BreathSource || m_BreathCycles[index] != m_BreathSource.clip) break;
+            }
+            if (clipIndex < 0) return;
+            m_NextBreath = (clipIndex + 1) % m_BreathCycles.Length;
+            float gap = clipIndex % 2 == 0 ? 0.18f : 1.25f;
+            m_BreathPause = gap * Mathf.Lerp(1f, 0.18f, m_Exertion)
+                * (0.8f + (float)m_BreathRandom.NextDouble() * 0.4f);
+            if (!m_BreathSource)
+            {
+                // Player-owned, so reloads and enable/disable cycles cannot stack sources.
+                m_BreathSource = gameObject.AddComponent<AudioSource>();
+                m_BreathSource.playOnAwake = false;
+                m_BreathSource.spatialBlend = 0f;
+                m_BreathSource.outputAudioMixerGroup = m_AudioSource.outputAudioMixerGroup;
+            }
+            m_BreathSource.volume = volume;
+            m_BreathSource.clip = m_BreathCycles[clipIndex];
+            m_BreathSource.Play();
+        }
+
+        private void SyncAudioPause()
+        {
+            if (!m_AudioSource || m_AudioPaused == !inputActive) return;
+            m_AudioPaused = !inputActive;
+            if (m_AudioPaused)
+            {
+                m_AudioSource.Pause();
+                if (m_BreathSource) m_BreathSource.Pause();
+            }
+            else
+            {
+                m_AudioSource.UnPause();
+                if (m_BreathSource) m_BreathSource.UnPause();
             }
         }
 
         private void RotateView()
         {
-            m_MouseLook.LookRotation(transform, m_Camera.transform);
+            m_MouseLook.LookRotation(transform, m_Camera.transform,
+                new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")));
         }
 
         private void UpdateMobileLook()
@@ -360,14 +437,14 @@ namespace UnityStandardAssets.Characters.FirstPerson
             m_MobileLookInput = Vector2.zero;
         }
 
-        private void PlayFootstep()
+        private void PlayFootstep(float gain)
         {
             if (m_FootstepSounds == null || m_FootstepSounds.Length == 0)
                 return;
 
             AudioClip clip = m_FootstepSounds[Random.Range(0, m_FootstepSounds.Length)];
             if (clip != null)
-                m_AudioSource.PlayOneShot(clip, m_FootstepVolume);
+                m_AudioSource.PlayOneShot(clip, m_FootstepVolume * gain);
         }
 
         private void PlayJumpSound()
@@ -382,50 +459,99 @@ namespace UnityStandardAssets.Characters.FirstPerson
                 m_AudioSource.PlayOneShot(m_LandSound);
         }
 
+        private void OnEnable()
+        {
+            mobileZones.Clear();
+            foreach (var zone in FindObjectsByType<MobileJoystick>(FindObjectsInactive.Include))
+                if (zone.Player == this) mobileZones.Add(zone.gameObject);
+            foreach (var zone in FindObjectsByType<MobileLookArea>(FindObjectsInactive.Include))
+                if (zone.Player == this) mobileZones.Add(zone.gameObject);
+            focused = Application.isFocused;
+            suspended = false;
+            ApplyInputState();
+        }
+
+        private void OnDisable()
+        {
+            if (paused) SetPaused(false);
+            else ApplyInputState();
+        }
+
+        private void OnApplicationFocus(bool value)
+        {
+            focused = value;
+            if (isActiveAndEnabled) ApplyInputState();
+        }
+
+        private void OnApplicationPause(bool value)
+        {
+            suspended = value;
+            if (isActiveAndEnabled) ApplyInputState();
+        }
+
+        public void SetPaused(bool value)
+        {
+            if (paused == value || (value && !InputActive)) return;
+            if (value) previousTimeScale = Time.timeScale;
+            paused = value;
+            Time.timeScale = paused ? 0f : previousTimeScale;
+            if (pauseMenu != null) pauseMenu.SetActive(paused);
+            ApplyInputState();
+        }
+
+        public void Resume() => SetPaused(false);
+
+        private void ApplyInputState()
+        {
+            if (m_TurnBlur) m_TurnBlur.ResetHistory();
+            inputActive = InputActive;
+            SyncAudioPause();
+            m_Input = m_MobileMoveInput = m_MobileLookInput = Vector2.zero;
+            m_JumpRequested = m_MobileJumpRequested = m_IsSprinting = false;
+            foreach (var zone in mobileZones)
+                if (zone != null) zone.SetActive(MobileInputActive);
+
+            if (m_Camera != null && inputActive)
+            {
+                m_MouseLook.Init(transform, m_Camera.transform);
+                m_CameraPitch = Mathf.DeltaAngle(0f, m_Camera.transform.localEulerAngles.x);
+            }
+
+            ApplyCursorState();
+        }
+
         private void ApplyCursorState()
         {
-            Cursor.lockState = m_CursorIsLocked ? CursorLockMode.Locked : CursorLockMode.None;
-            Cursor.visible = !m_CursorIsLocked;
+            bool locked = DesktopInputActive;
+            Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !locked;
         }
 
         public void SetMobileMoveInput(Vector2 input)
         {
-            m_MobileMoveInput = Vector2.ClampMagnitude(input, 1f);
+            if (MobileInputActive) m_MobileMoveInput = Vector2.ClampMagnitude(input, 1f);
         }
 
         public void AddMobileLookInput(Vector2 delta)
         {
-            if (m_UseMobileControls)
+            if (MobileInputActive)
                 m_MobileLookInput += delta;
         }
 
         public void MobileJump()
         {
-            if (m_UseMobileControls)
+            if (MobileInputActive)
                 m_MobileJumpRequested = true;
         }
 
         public void SetMobileSprintAmount(float amount, bool sprinting)
         {
-            m_IsSprinting = sprinting;
+            if (MobileInputActive) m_IsSprinting = sprinting;
         }
 
         public bool IsUsingMobileControls()
         {
-            return m_UseMobileControls;
-        }
-
-        public void SetMobileControls(bool enabled)
-        {
-            m_UseMobileControls = enabled;
-            m_CursorIsLocked = !enabled;
-            ApplyCursorState();
-        }
-
-        public void SetCursorLock(bool value)
-        {
-            m_CursorIsLocked = value;
-            ApplyCursorState();
+            return isMobile;
         }
 
         public void ResetView()
@@ -437,6 +563,13 @@ namespace UnityStandardAssets.Characters.FirstPerson
             m_CameraPitch = 0f;
         }
 
+        public void ShiftForLoop(Vector3 offset)
+        {
+            if (m_TurnBlur) m_TurnBlur.ResetHistory();
+            transform.position += offset;
+            Physics.SyncTransforms();
+        }
+
         public void TeleportTo(Vector3 position)
         {
             TeleportTo(position, transform.rotation);
@@ -444,6 +577,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         public void TeleportTo(Vector3 position, Quaternion rotation)
         {
+            if (m_TurnBlur) m_TurnBlur.ResetHistory();
             if (m_Controller == null)
                 m_Controller = GetComponent<CharacterController>();
 
@@ -457,7 +591,8 @@ namespace UnityStandardAssets.Characters.FirstPerson
             m_MobileLookInput = Vector2.zero;
             m_JumpRequested = false;
             m_MobileJumpRequested = false;
-            m_StepDistance = 0f;
+            m_StepPhase = m_BobBlend = 0f;
+            m_RestOffset = m_CameraPositionVelocity = Vector3.zero;
             m_LandingOffset = 0f;
 
             m_Controller.enabled = true;
@@ -469,7 +604,6 @@ namespace UnityStandardAssets.Characters.FirstPerson
                 m_Camera.transform.localPosition = m_CameraBasePosition;
             }
 
-            m_LastPosition = transform.position;
         }
     }
 }

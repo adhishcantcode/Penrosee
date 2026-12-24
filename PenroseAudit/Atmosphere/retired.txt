@@ -1,0 +1,13 @@
+Assets/Settings/Stairwell Desktop.asset
+Assets/Settings/Stairwell Mobile.asset
+Assets/Art/Materials/Stairwell/Mat_Decors_2 Worn.mat
+Assets/Art/Materials/Stairwell/Mat_Floors Worn.mat
+Assets/Art/Materials/Stairwell/Mat_Furnitures_1 Worn 1.mat
+Assets/Art/Materials/Stairwell/Mat_Furnitures_1 Worn.mat
+Assets/Art/Materials/Stairwell/Mat_Furnitures_1.002 Worn.mat
+Assets/Art/Materials/Stairwell/Mat_Walls Worn 1.mat
+Assets/Art/Materials/Stairwell/Mat_Walls Worn.mat
+Assets/Art/Materials/Stairwell/Plaster_Base Worn 1.mat
+Assets/Art/Materials/Stairwell/Plaster_Base Worn.mat
+Assets/Art/Materials/Stairwell/Sofa_Base Worn.mat
+Assets/Art/Materials/Stairwell/WoodFloor Worn.mat

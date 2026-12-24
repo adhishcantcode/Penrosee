@@ -1,0 +1,53 @@
+61 Mat_Decors_2 Standard 0 - book_5
+46 Mat_Walls Standard 0 - wall_default 1 (8)
+30 Glass Standard 0 - antique_light.001
+29 Mat_Decors_1 Toon/Lit -1 - light_desk
+26 Mat_Gramophone Standard 0 - ceramic_teapot (1)
+18 Mat_Furnitures_1.002 Standard 0.5 - drawer_1
+8 Sofa_Base Standard 0.5 - concreate Stair (2)
+8 Mat_Floors Standard 0 - floor_big (8)
+7 Mat_Furnitures_1 Standard 0 - desk
+5 Plaster_Base Standard 0.5 - Cube (15)
+5 Mat-Antique_Light Standard 0.5 - antique_light
+5 Default-Material Standard 0.5 - Anomaly3
+4 Ghoul_material_Base_Color Standard 0.5 - Sphere
+4 Mat_Windows_Doors Standard 0 - small_door
+3 Mat_Windows_Doors Standard 0.5 - big_door_right
+3 Mat_Furnitures_2 Toon/Lit -1 - sofa_small_fabric
+3 idicator Standard 1 - Cube (2)
+2 Mat_Furnitures_1 Standard 0.5 - tv_desk_open
+2 idicator 1 Standard 1 - Cube (1)
+2 Mat_Decors_2.003 Standard 0.5 - Anomaly1
+2 Pole 1 Standard 0 - SimplePole Variant
+1 WoodFloor Standard (Specular setup) 0.5 - concreate Stair (7)
+1 Mat_Walls Standard 0.5 - wall.001
+1 Plaster_Base Standard 0.5 - Cube (19)
+1 Mat.1 Standard 0 - Flashlight
+lamp Point Light (3) painting_2 (183.03, 44.88, 241.40) 3.183099 Hard Realtime
+lamp Point Light painting_5 (154.24, 34.80, 237.07) 2.387324 Hard Realtime
+lamp Point Light light_desk (188.95, 40.00, 243.42) 1.66 Hard Realtime
+lamp Point Light (3) painting_2 (183.03, 22.93, 241.40) 3.183099 Hard Realtime
+lamp Point Light light_desk (1) (158.67, 31.44, 247.69) 2.785211 Hard Realtime
+lamp Point Light light_desk (188.95, -3.94, 243.42) 1.66 Hard Realtime
+lamp Point Light light_tall (2) (190.90, 44.00, 234.60) 0.84 Hard Realtime
+lamp Point Light painting_5 (154.24, 12.85, 237.07) 2.387324 Hard Realtime
+lamp Point Light light_tall (3) (148.63, 11.64, 246.47) 0.84 Hard Realtime
+lamp Point Light (5) vase_2 (153.57, 2.69, 241.31) 0.74 Hard Realtime
+lamp Point Light (3) painting_2 (183.03, 0.94, 241.40) 3.183099 Hard Realtime
+lamp Point Light light_desk (188.95, 18.05, 243.42) 1.66 Hard Realtime
+lamp Point Light painting_5 (189.99, 48.06, 245.87) 2.387324 Hard Realtime
+lamp Point Light painting_5 (189.99, 26.11, 245.87) 2.387324 Hard Realtime
+lamp Point Light (5) vase_2 (153.57, 24.64, 241.31) 0.74 Hard Realtime
+lamp Point Light light_tall (2) (190.90, 0.06, 234.60) 0.84 Hard Realtime
+lamp Point Light light_tall (2) (190.90, 22.06, 234.60) 0.84 Hard Realtime
+lamp Spotlight Flashlight (177.02, 19.06, 239.21) 2.4 None Realtime
+lamp Luce Hand (176.33, 20.52, 235.41) 1 None Realtime
+lamp Point light Main Camera (176.39, 19.40, 239.05) 2.4 None Realtime
+lamp Point Light light_desk (1) (158.67, 9.49, 247.69) 2.785211 Hard Realtime
+lamp Point Light light_tall (3) (148.63, 33.59, 246.47) 0.84 Hard Realtime
+lamp Point Light painting_5 (189.99, 4.12, 245.87) 2.387324 Hard Realtime
+cam Antialiasing True
+cam VignetteAndChromaticAberration True
+cam ColorCorrectionCurves True
+cam GlitchEffect False
+cam PostProcessLayer True

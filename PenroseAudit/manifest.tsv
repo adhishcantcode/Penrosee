@@ -1,0 +1,86 @@
+Assets/Prefabs/Battery.prefab	Assets/Prefabs/Props/Battery.prefab	9d4191e0d9d5008409c0a5fd49ce7844
+Assets/Prefabs/Doll(hang).fbx	Assets/Art/Models/Props/Doll(hang).fbx	c04f8349b22097546b4758de278e5b60
+Assets/Prefabs/Ghoul_material_Base_Color.png	Assets/Art/Textures/Ghoul/Ghoul_material_Base_Color.png	7e7e658a2e6ecc74b957305171d380be
+Assets/Prefabs/Ghoul_material_Metallic.png	Assets/Art/Textures/Ghoul/Ghoul_material_Metallic.png	5e4ca754b1c75d545ae5aa7ec1427150
+Assets/Prefabs/Ghoul_material_Mixed_AO.png	Assets/Art/Textures/Ghoul/Ghoul_material_Mixed_AO.png	7580d1f90b6db5347975b7c82cbe1627
+Assets/Prefabs/Ghoul_material_Normal_OpenGL.png	Assets/Art/Textures/Ghoul/Ghoul_material_Normal_OpenGL.png	5bdaa7b450728584884e77ba3a59f1da
+Assets/Prefabs/Ghoul_material_Roughness.png	Assets/Art/Textures/Ghoul/Ghoul_material_Roughness.png	ff3d610a40fb1ee4d8d24da525a595b1
+Assets/Prefabs/HauntedEnemy.fbx	Assets/Art/Models/Characters/HauntedEnemy.fbx	35eed7ae98d84444a93aea19bc61052b
+Assets/Prefabs/Kalava.mat	Assets/Art/Materials/Kalava.mat	60c47efe81e36c74289e18be978c48f0
+Assets/Prefabs/Materials/Bloodysack.mat	Assets/Art/Materials/Bloodysack.mat	84a918eedfbf1674cb083b449fb98709
+Assets/Prefabs/Materials/Bodybag.mat	Assets/Art/Materials/Bodybag.mat	0f6a07c1bd9b2a14bb2c65bc22fde021
+Assets/Prefabs/Materials/Ghoul_material_Base_Color.mat	Assets/Art/Materials/Ghoul_material_Base_Color.mat	a5f5f194cbbfe2c4493f2006f797f565
+Assets/Prefabs/Materials/Glass.mat	Assets/Art/Materials/Glass.mat	a86065267651ec840b37a2ee8880c7e5
+Assets/Prefabs/Materials/Hanging Doll.mat	Assets/Art/Materials/Hanging Doll.mat	2e982f2a8abd9f74b85dd795382f3c2f
+Assets/Prefabs/Materials/Image.controller	Assets/Art/Animations/Intro/Image.controller	aaee949ec358f6a4da5f939be7c16d85
+Assets/Prefabs/Materials/Main.mat	Assets/Art/Materials/Main.mat	502bfaed1f95e194598614defcbc4e59
+Assets/Prefabs/Materials/New Animation.anim	Assets/Art/Animations/Intro/New Animation.anim	310c13ec457c3904c84d85950aaef591
+Assets/Prefabs/Materials/Penrose_ The Endless Stairwell.png	Assets/UI/Sprites/Penrose_ The Endless Stairwell.png	55352252ead6f634483522ebf43cbb54
+Assets/Prefabs/Materials/Screenshot 2026-10-19 115714.png	Assets/UI/Sprites/Screenshot 2026-10-19 115714.png	30199c288b9f0d447bd1b80bdb5a6e29
+Assets/Prefabs/Materials/Screenshot 2026-10-19 120955.png	Assets/UI/Sprites/Screenshot 2026-10-19 120955.png	9e9bb6993b01a0c4f825ce7a0d71f4df
+Assets/Prefabs/Materials/hanging_doll_-_base.mat	Assets/Art/Materials/hanging_doll_-_base.mat	541a70a1fab9f7343920630a7ac58f01
+Assets/Prefabs/Materials/img3.mat	Assets/Art/Materials/img3.mat	ffbc54aa9fbbe5046b323409b65ac353
+Assets/Prefabs/New Animation.anim	Assets/Art/Animations/Enemy/New Animation.anim	d0e2f4d1a8bd06a4bad01f6816e50a3f
+Assets/Prefabs/New Animator Controller.controller	Assets/Art/Animations/Enemy/New Animator Controller.controller	ffcd938dffc30694c8a6f34126858f38
+Assets/Prefabs/Player.prefab	Assets/Prefabs/Player/Player.prefab	d244e81dfa06f8c418f07adb45c55fe1
+Assets/Prefabs/PleatedWrap.mat	Assets/Art/Materials/PleatedWrap.mat	70dff46edc4f99744bb9e25b55711d5f
+Assets/Prefabs/RudraCloth 1.png	Assets/Art/Textures/HauntedEnemy/RudraCloth 1.png	408f3fb9e8e378f499a1892bdf6ecce9
+Assets/Prefabs/RudraCloth.png	Assets/Art/Textures/HauntedEnemy/RudraCloth.png	13fd8d3f12ee7794695b72eca1905dee
+Assets/Prefabs/Rudraksha.mat	Assets/Art/Materials/Rudraksha.mat	2eab6f5648ba5524a8921e685a2eb730
+Assets/Prefabs/SaffronSash.mat	Assets/Art/Materials/SaffronSash.mat	b0fa1be44586c2649b405aec8e080795
+Assets/Prefabs/Slender Prefab.controller	Assets/Art/Animations/Enemy/Slender Prefab.controller	83d525596e7bed04895e29ae8375966a
+Assets/Prefabs/Slender Prefab.prefab	Assets/Prefabs/Enemies/Slender Prefab.prefab	faf22e49f948bba4393136d833b4d4a6
+Assets/Prefabs/StingrayPBS1.mat	Assets/Art/Materials/StingrayPBS1.mat	c2bbacbab3bc2f24f9ca1c43701d8000
+Assets/Prefabs/asset 1.png	Assets/Art/Textures/HauntedEnemy/asset 1.png	67b8792368f284545af0b3919a1d7acd
+Assets/Prefabs/asset.001 1.png	Assets/Art/Textures/HauntedEnemy/asset.001 1.png	38303e609351fe642858687320f89a6f
+Assets/Prefabs/asset.001.png	Assets/Art/Textures/HauntedEnemy/asset.001.png	e5cf30b4e794ab54091494d25587e29d
+Assets/Prefabs/asset.png	Assets/Art/Textures/HauntedEnemy/asset.png	26ebbb9e1edd18d4a93e683b035a26ea
+Assets/Prefabs/concreate Stair.fbx	Assets/Art/Models/Environment/concreate Stair.fbx	918e4037975e2114a983158416f3750a
+Assets/Prefabs/flashlight0417.fbx	Assets/Art/Models/Props/flashlight0417.fbx	8eb8fe9db9c5a64468b785ba4a6f2575
+Assets/Prefabs/img3.jpg	Assets/UI/Sprites/img3.jpg	86a1f199627aaea4c901b53a8d29fc77
+Assets/Prefabs/logo.jpeg	Assets/UI/Sprites/logo.jpeg	c395918a373ca1c4683542ec49d74fbc
+Assets/Prefabs/pants.mat	Assets/Art/Materials/pants.mat	7a3d0b9061b21cb4988eaaa137605200
+Assets/Prefabs/skin.mat	Assets/Art/Materials/skin.mat	1e17bde635d68c042a1e1e25f5e94a84
+Assets/Prefabs/source/Bodies.fbx	Assets/Art/Models/Props/Bodies.fbx	c958a12609fbca4479a958a0e4335f4f
+Assets/Prefabs/source/New Animator Controller.controller	Assets/Art/Animations/Bodies/New Animator Controller.controller	d09552199dd31c440a212222297c368a
+Assets/Prefabs/textures/Bloodysack.jpg	Assets/Art/Textures/Bloodysack.jpg	133491e364f00c5478b472e6ef69d72b
+Assets/Prefabs/textures/Bodybag.png	Assets/Art/Textures/Bodybag.png	b297ca29fdf9bc5479dc85cabc0323c9
+Assets/Prefabs/textures/Materials/flashlight0417_Glass_AO.mat	Assets/Art/Materials/Flashlight/flashlight0417_Glass_AO.mat	2633c863c3f626e42a157f7af76ce9e6
+Assets/Prefabs/textures/Materials/flashlight0417_Glass_BaseColor.mat	Assets/Art/Materials/Flashlight/flashlight0417_Glass_BaseColor.mat	8a86d0cc2bbae05409a6e59059e4d73f
+Assets/Prefabs/textures/Materials/flashlight0417_Glass_Metallic.mat	Assets/Art/Materials/Flashlight/flashlight0417_Glass_Metallic.mat	da58b93e1319a6941b5440a23be873e2
+Assets/Prefabs/textures/Materials/flashlight0417_Glass_NormalGL.mat	Assets/Art/Materials/Flashlight/flashlight0417_Glass_NormalGL.mat	42e0198e81a95714a9cdf97ca85f848d
+Assets/Prefabs/textures/Materials/flashlight0417_Glass_Roughness.mat	Assets/Art/Materials/Flashlight/flashlight0417_Glass_Roughness.mat	be096343c73835249863715b1612d8c8
+Assets/Prefabs/textures/Materials/flashlight0417_Main_AO.mat	Assets/Art/Materials/Flashlight/flashlight0417_Main_AO.mat	246c73a49533b6c4db19f296dd9a5d27
+Assets/Prefabs/textures/Materials/flashlight0417_Main_BaseColor.mat	Assets/Art/Materials/Flashlight/flashlight0417_Main_BaseColor.mat	e5b510ce33c94d24893dcc217438667e
+Assets/Prefabs/textures/Materials/flashlight0417_Main_Metallic.mat	Assets/Art/Materials/Flashlight/flashlight0417_Main_Metallic.mat	ca6f86f5f00443646b79da6a32343591
+Assets/Prefabs/textures/Materials/flashlight0417_Main_NormalGL.mat	Assets/Art/Materials/Flashlight/flashlight0417_Main_NormalGL.mat	f048dbd134d0fbc41a764a5ca6e973f7
+Assets/Prefabs/textures/Materials/flashlight0417_Main_Roughness.mat	Assets/Art/Materials/Flashlight/flashlight0417_Main_Roughness.mat	97bb067f967e5774e9be2df6da6e33c5
+Assets/Prefabs/textures/hanging_doll_-_base.jpg	Assets/Art/Textures/Hanging Doll/hanging_doll_-_base.jpg	42ba762b582748b468763f61ae4f869c
+Assets/Prefabs/textures/hanging_doll_-_metalic.jpg	Assets/Art/Textures/Hanging Doll/hanging_doll_-_metalic.jpg	860be1692e041fc40918370fa446aac4
+Assets/Prefabs/textures/hanging_doll_-_normal_2.jpg	Assets/Art/Textures/Hanging Doll/hanging_doll_-_normal_2.jpg	9ee02e5dbd5f9bc4eade4d323000be65
+Assets/Prefabs/textures/hanging_doll_-_roughness.jpg	Assets/Art/Textures/Hanging Doll/hanging_doll_-_roughness.jpg	fe03123e34da99940aa43746e0ca45a6
+Assets/Prefabs/textures/textures/flashlight0417_Glass_AO.png	Assets/Art/Textures/Flashlight/flashlight0417_Glass_AO.png	b7484d2dafe815043bab31952827bbd3
+Assets/Prefabs/textures/textures/flashlight0417_Glass_BaseColor.png	Assets/Art/Textures/Flashlight/flashlight0417_Glass_BaseColor.png	5f7709d98a6955f4fba9566e46bbd930
+Assets/Prefabs/textures/textures/flashlight0417_Glass_Metallic.png	Assets/Art/Textures/Flashlight/flashlight0417_Glass_Metallic.png	260d2f7817b21bf4db2db6c3b1d1909a
+Assets/Prefabs/textures/textures/flashlight0417_Glass_NormalGL.png	Assets/Art/Textures/Flashlight/flashlight0417_Glass_NormalGL.png	d4ae34f09c1b4e64899268aadc190ff9
+Assets/Prefabs/textures/textures/flashlight0417_Glass_Roughness.png	Assets/Art/Textures/Flashlight/flashlight0417_Glass_Roughness.png	6d02b4fda6a8d634ba8b5c45b24ba420
+Assets/Prefabs/textures/textures/flashlight0417_Main_AO.png	Assets/Art/Textures/Flashlight/flashlight0417_Main_AO.png	ce4e4a017640a5c41a76e5d944ed18d1
+Assets/Prefabs/textures/textures/flashlight0417_Main_BaseColor.png	Assets/Art/Textures/Flashlight/flashlight0417_Main_BaseColor.png	44af3980e6c310740b025cf494a7c1a3
+Assets/Prefabs/textures/textures/flashlight0417_Main_Metallic.png	Assets/Art/Textures/Flashlight/flashlight0417_Main_Metallic.png	dcbed684f60b0b648a1486528ad3bb8f
+Assets/Prefabs/textures/textures/flashlight0417_Main_NormalGL.png	Assets/Art/Textures/Flashlight/flashlight0417_Main_NormalGL.png	b58c8319bc00f9642aeb29f5ef812444
+Assets/Prefabs/textures/textures/flashlight0417_Main_Roughness.png	Assets/Art/Textures/Flashlight/flashlight0417_Main_Roughness.png	265b76c3f3650364487b0a46e236a563
+Assets/Scripts/AnomalyDetector.cs	Assets/Scripts/Anomalies/AnomalyDetector.cs	e48e77dcbfcf82a4c9fbcbedb8e3e1b4
+Assets/Scripts/AnomalyManager.cs	Assets/Scripts/Anomalies/AnomalyManager.cs	57128a49ee3c7794486fd260ee323973
+Assets/Scripts/EndingTrigger.cs	Assets/Scripts/Gameplay/EndingTrigger.cs	6724811ed977f3348a5ea558dbed4ab5
+Assets/Scripts/FPSCounter.cs	Assets/Scripts/UI/FPSCounter.cs	5affb43291d754e4a9ab471bf9cdfc6a
+Assets/Scripts/GameSettings.cs	Assets/Scripts/Core/GameSettings.cs	82664a4c7ae10194a962a405ba337515
+Assets/Scripts/HomeMenu.cs	Assets/Scripts/UI/HomeMenu.cs	a62f5143655646b4dbb93d3c1e8a7f2c
+Assets/Scripts/Image.controller	Assets/Art/Animations/UI/Image.controller	0b95ae17d3ecd3f4cae22f84d28bc3bf
+Assets/Scripts/MobileJoystick.cs	Assets/Scripts/UI/MobileJoystick.cs	ddab8fefe33e1ac4c98e43357af48327
+Assets/Scripts/MobileLookArea.cs	Assets/Scripts/UI/MobileLookArea.cs	52af0969aa1298d4084d9f720c8cff3e
+Assets/Scripts/New Animation.anim	Assets/Art/Animations/UI/New Animation.anim	2cb7ee82dcef8d24a8717e8de97082e5
+Assets/Scripts/PlayerBehaviour.cs	Assets/Scripts/Player/PlayerBehaviour.cs	8fbf79f9177b7174bb2d834a0b2761c3
+Assets/Scripts/StaircaseLoopManager.cs	Assets/Scripts/Managers/StaircaseLoopManager.cs	e685e2d77be5858498265e049732d6ee
+Assets/Scripts/StaircaseLoopTrigger.cs	Assets/Scripts/Gameplay/StaircaseLoopTrigger.cs	f69e44c7d499682408435b6a9b0f3307
+Assets/Scripts/WallpaperChanger.cs	Assets/Scripts/Utilities/WallpaperChanger.cs	567eff332ca0c1844aaf69d9ad720662
+Assets/Scripts/WeaponMotion.cs	Assets/Scripts/Player/WeaponMotion.cs	bea9ac264531abe488664bd287025bd3

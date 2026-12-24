@@ -1,0 +1,1 @@
+Assets/Scenes/Game.unity dirty=False pipeline=builtin Gamma camera=Main Camera (UnityEngine.Camera) lightmaps=0

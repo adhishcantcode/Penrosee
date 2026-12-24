@@ -30,8 +30,17 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         public void LookRotation(Transform character, Transform camera)
         {
-            float yRot = CrossPlatformInputManager.GetAxis("Mouse X") * XSensitivity;
-            float xRot = CrossPlatformInputManager.GetAxis("Mouse Y") * YSensitivity;
+            LookRotation(character, camera, new Vector2(
+                CrossPlatformInputManager.GetAxis("Mouse X"),
+                CrossPlatformInputManager.GetAxis("Mouse Y")));
+            UpdateCursorLock();
+        }
+
+        // Controllers with their own cursor policy supply their own look input.
+        public void LookRotation(Transform character, Transform camera, Vector2 delta)
+        {
+            float yRot = delta.x * XSensitivity;
+            float xRot = delta.y * YSensitivity;
 
             m_CharacterTargetRot *= Quaternion.Euler (0f, yRot, 0f);
             m_CameraTargetRot *= Quaternion.Euler (-xRot, 0f, 0f);
@@ -51,8 +60,6 @@ namespace UnityStandardAssets.Characters.FirstPerson
                 character.localRotation = m_CharacterTargetRot;
                 camera.localRotation = m_CameraTargetRot;
             }
-
-            UpdateCursorLock();
         }
 
         public void SetCursorLock(bool value)
