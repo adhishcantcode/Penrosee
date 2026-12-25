@@ -13,7 +13,6 @@ public class MobileLookArea : MonoBehaviour,
     [SerializeField] private FirstPersonController player;
     public FirstPersonController Player => player;
     [SerializeField] private PlayerBehaviour playerBehaviour;
-    [SerializeField] private AnomalyDetector anomalyDetector;
     [SerializeField] private WeaponMotion weaponMotion;
 
     [Header("Look Settings")]
@@ -37,9 +36,6 @@ public class MobileLookArea : MonoBehaviour,
         activePointerId = eventData.pointerId;
         pointerDownPosition = eventData.position;
         movedFinger = false;
-
-        if (anomalyDetector != null)
-            anomalyDetector.StartMobileAbsorption();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -65,9 +61,6 @@ public class MobileLookArea : MonoBehaviour,
             return;
 
         float movement = Vector2.Distance(pointerDownPosition, eventData.position);
-
-        if (anomalyDetector != null)
-            anomalyDetector.StopMobileAbsorption();
 
         if (!movedFinger && movement <= tapMovementThreshold)
         {
@@ -95,9 +88,6 @@ public class MobileLookArea : MonoBehaviour,
 
     private void OnDisable()
     {
-        if (anomalyDetector != null)
-            anomalyDetector.StopMobileAbsorption();
-
         activePointerId = int.MinValue;
         lastTapTime = -1f;
     }

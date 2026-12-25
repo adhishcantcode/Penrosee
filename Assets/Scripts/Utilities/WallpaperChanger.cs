@@ -36,7 +36,7 @@ public class WallpaperChanger : MonoBehaviour
 
         string imagePath = Path.Combine(
             Application.streamingAssetsPath,
-            "logo.jpeg"
+            "logo.png"
         );
 
         Debug.Log("Wallpaper path: " + imagePath);

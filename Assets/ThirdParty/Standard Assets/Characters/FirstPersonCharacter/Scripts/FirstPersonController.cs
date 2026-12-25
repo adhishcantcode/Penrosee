@@ -563,8 +563,11 @@ namespace UnityStandardAssets.Characters.FirstPerson
             m_CameraPitch = 0f;
         }
 
+        public event System.Action Teleporting;
+
         public void ShiftForLoop(Vector3 offset)
         {
+            Teleporting?.Invoke();
             if (m_TurnBlur) m_TurnBlur.ResetHistory();
             transform.position += offset;
             Physics.SyncTransforms();
@@ -577,6 +580,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
         public void TeleportTo(Vector3 position, Quaternion rotation)
         {
+            Teleporting?.Invoke();
             if (m_TurnBlur) m_TurnBlur.ResetHistory();
             if (m_Controller == null)
                 m_Controller = GetComponent<CharacterController>();
